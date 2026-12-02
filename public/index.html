@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مؤسسة البخور - لوحة رسائل واتساب</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;margin:0;background:#f5f1ea;color:#1f2933;line-height:1.7}
+  header{background:#3b2a1a;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+  .logo{font-size:1.6rem;font-weight:700;border:2px solid #e8c882;color:#e8c882;border-radius:8px;padding:0 12px}
+  header h1{font-size:1.1rem;margin:0;font-weight:600}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  button,input,select,textarea{font:inherit;padding:10px 12px;border-radius:8px;border:2px solid #7a6a58;background:#fff}
+  button{background:#3b2a1a;color:#fff;border-color:#3b2a1a;cursor:pointer}
+  button[aria-pressed="true"]{background:#8a5a14;border-color:#8a5a14}
+  button.alt{background:#fff;color:#3b2a1a}
+  button[aria-disabled="true"]{opacity:.55;cursor:default}
+  :focus-visible{outline:4px solid #1d6fd1;outline-offset:2px}
+  section{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid #d8cfc2}
+  label{display:block;font-weight:600;margin-top:12px}
+  input,select,textarea{width:100%;box-sizing:border-box}
+  input[dir=ltr],textarea.ltr{direction:ltr;text-align:left}
+  .hint{color:#52606d;font-size:.92rem;margin:2px 0 0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  pre{background:#101820;color:#d7f5d0;padding:12px;border-radius:8px;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;max-height:360px}
+  .sr{position:absolute;left:-9999px}
+  .err{color:#a40e26;font-weight:600}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">انتقل إلى المحتوى</a>
+<header><span class="logo" aria-hidden="true">ب</span><h1>مؤسسة البخور · لوحة رسائل واتساب</h1></header>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+<main id="main" tabindex="-1">
+
+<section id="login" aria-labelledby="loginh" hidden>
+  <h2 id="loginh">الدخول</h2>
+  <label for="pw">كلمة المرور</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <div class="row"><button id="loginbtn" type="button">دخول</button></div>
+  <p id="loginerr" class="err" role="alert"></p>
+</section>
+
+<div id="app" hidden>
+<nav aria-label="الصفحات">
+  <button type="button" data-tab="settings" aria-pressed="true">الإعدادات</button>
+  <button type="button" data-tab="send" aria-pressed="false">إرسال رسالة</button>
+  <button type="button" data-tab="templates" aria-pressed="false">القوالب</button>
+  <button type="button" data-tab="media" aria-pressed="false">الوسائط</button>
+  <button type="button" class="alt" id="logout">خروج</button>
+</nav>
+
+<section id="tab-settings" aria-labelledby="h-settings">
+  <h2 id="h-settings" tabindex="-1">الإعدادات</h2>
+  <label for="token">Permanent Token (الرمز الدائم)</label>
+  <input id="token" dir="ltr" type="password" autocomplete="off">
+  <p class="hint" id="tokenhint"></p>
+  <label for="phoneId">Phone Number ID</label>
+  <input id="phoneId" dir="ltr" inputmode="numeric" autocomplete="off">
+  <label for="wabaId">WhatsApp Business Account ID</label>
+  <input id="wabaId" dir="ltr" inputmode="numeric" autocomplete="off">
+  <div class="row">
+    <button type="button" id="savebtn">حفظ</button>
+    <button type="button" id="verifybtn">تحقق من الحقول</button>
+  </div>
+</section>
+
+<section id="tab-send" aria-labelledby="h-send" hidden>
+  <h2 id="h-send" tabindex="-1">إرسال رسالة نصية</h2>
+  <label for="to">رقم المستلم بصيغة دولية بدون +</label>
+  <input id="to" dir="ltr" inputmode="tel" placeholder="9665XXXXXXXX" autocomplete="off">
+  <p class="hint">ملاحظة من Meta: الرسالة النصية الحرة تصل فقط إذا كتب العميل لك خلال آخر 24 ساعة. للبدء مع عميل جديد استخدم قالبا معتمدا من صفحة القوالب.</p>
+  <label for="text">نص الرسالة</label>
+  <textarea id="text" rows="6"></textarea>
+  <div class="row"><button type="button" id="sendbtn">تنفيذ الإرسال</button></div>
+</section>
+
+<section id="tab-templates" aria-labelledby="h-templates" hidden>
+  <h2 id="h-templates" tabindex="-1">القوالب المعتمدة</h2>
+  <div class="row"><button type="button" id="loadtpl">تحديث قائمة القوالب</button></div>
+  <label for="tplsel">القالب</label>
+  <select id="tplsel"><option value="">اضغط تحديث القائمة أولا</option></select>
+  <p class="hint" id="tplinfo"></p>
+  <label for="tplto">رقم المستلم بصيغة دولية بدون +</label>
+  <input id="tplto" dir="ltr" inputmode="tel" placeholder="9665XXXXXXXX" autocomplete="off">
+  <label for="tplparams">قيم المتغيرات (قيمة في كل سطر بالترتيب، اتركها فارغة إن لم يكن في القالب متغيرات)</label>
+  <textarea id="tplparams" class="ltr" rows="3"></textarea>
+  <div class="row"><button type="button" id="sendtpl">إرسال القالب</button></div>
+</section>
+
+<section id="tab-media" aria-labelledby="h-media" hidden>
+  <h2 id="h-media" tabindex="-1">الوسائط</h2>
+  <h3>رفع ملف إلى Meta</h3>
+  <label for="file">الملف (صورة أو مستند، حتى 16 ميغابايت)</label>
+  <input id="file" type="file">
+  <div class="row"><button type="button" id="uploadbtn">رفع</button></div>
+  <p class="hint">بعد الرفع يظهر معرّف الوسائط (Media ID) في السجل ويُعبأ تلقائيا في الحقل أدناه.</p>
+  <h3>إرسال صورة أو مستند</h3>
+  <label for="mto">رقم المستلم بصيغة دولية بدون +</label>
+  <input id="mto" dir="ltr" inputmode="tel" placeholder="9665XXXXXXXX" autocomplete="off">
+  <label for="mtype">النوع</label>
+  <select id="mtype"><option value="image">صورة</option><option value="document">مستند</option></select>
+  <label for="mlink">رابط الملف (https)</label>
+  <input id="mlink" dir="ltr" type="url" autocomplete="off">
+  <label for="mid">أو معرّف الوسائط Media ID</label>
+  <input id="mid" dir="ltr" autocomplete="off">
+  <label for="mcap">وصف مرافق (اختياري)</label>
+  <input id="mcap">
+  <label for="mfname">اسم المستند (اختياري، للمستندات)</label>
+  <input id="mfname">
+  <div class="row"><button type="button" id="sendmedia">تنفيذ الإرسال</button></div>
+</section>
+
+<section aria-labelledby="h-log">
+  <h2 id="h-log">سجل استجابات الواجهة (API)</h2>
+  <div class="row"><button type="button" class="alt" id="clearlog">مسح السجل من الشاشة</button></div>
+  <pre id="log" tabindex="0" aria-label="سجل الاستجابات">لا توجد استجابات بعد.</pre>
+</section>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const say = (t) => { $("live").textContent = ""; setTimeout(() => ($("live").textContent = t), 30); };
+const getPw = () => localStorage.getItem("wa_pw") || "";
+let logText = "";
+function addLog(title, obj) {
+  const body = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
+  logText = "[" + new Date().toLocaleTimeString("en-GB") + "] " + title + "\n" + body + "\n\n" + logText;
+  $("log").textContent = logText;
+}
+async function api(method, url, body, raw) {
+  const headers = { "X-Access-Password": getPw() };
+  let payload;
+  if (raw) { Object.assign(headers, raw.headers); payload = raw.body; }
+  else if (body) { headers["Content-Type"] = "application/json"; payload = JSON.stringify(body); }
+  const res = await fetch(url, { method, headers, body: payload });
+  let data; try { data = await res.json(); } catch (_) { data = { error: "استجابة غير مفهومة" }; }
+  if (res.status === 401) { showLogin("كلمة المرور غير صحيحة أو انتهت الجلسة."); throw new Error("401"); }
+  return { status: res.status, data };
+}
+function busy(btn, on) { btn.setAttribute("aria-disabled", on ? "true" : "false"); btn.dataset.busy = on ? "1" : ""; }
+async function run(btn, startMsg, fn) {
+  if (btn.dataset.busy) return;
+  busy(btn, true); say(startMsg);
+  try { await fn(); } catch (e) { if (e.message !== "401") { addLog("خطأ", String(e.message || e)); say("حدث خطأ: " + (e.message || "")); } }
+  finally { busy(btn, false); btn.focus(); }
+}
+function summarize(r) {
+  if (r.data && r.data.error) return "تعذر التنفيذ: " + r.data.error;
+  return (r.data && r.data.ok) ? "نجح الطلب، راجع السجل." : "رفضت Meta الطلب، راجع السجل. رمز الحالة " + r.status;
+}
+function showLogin(msg) { $("app").hidden = true; $("login").hidden = false; $("loginerr").textContent = msg || ""; $("pw").focus(); }
+async function enter() {
+  try { await api("GET", "/api/ping"); } catch (_) { return; }
+  $("login").hidden = true; $("app").hidden = false; loadSettings(); say("تم الدخول.");
+}
+async function loadSettings() {
+  const r = await api("GET", "/api/settings");
+  $("phoneId").value = r.data.phoneNumberId || ""; $("wabaId").value = r.data.wabaId || "";
+  $("tokenhint").textContent = r.data.hasToken ? "الرمز محفوظ (ينتهي بـ " + r.data.tokenMasked.slice(-4) + "). اتركه فارغا للإبقاء عليه." : "لم يُحفظ رمز بعد.";
+}
+$("loginbtn").onclick = () => { localStorage.setItem("wa_pw", $("pw").value); $("pw").value = ""; enter(); };
+$("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("loginbtn").click(); });
+$("logout").onclick = () => { localStorage.removeItem("wa_pw"); showLogin("تم الخروج."); };
+
+document.querySelectorAll("nav [data-tab]").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav [data-tab]").forEach((x) => { x.setAttribute("aria-pressed", x === b ? "true" : "false"); $("tab-" + x.dataset.tab).hidden = x !== b; });
+  const h = $("tab-" + b.dataset.tab).querySelector("h2"); h.focus(); say("صفحة " + b.textContent);
+});
+
+$("savebtn").onclick = (e) => run(e.currentTarget, "جارٍ الحفظ.", async () => {
+  const r = await api("POST", "/api/settings", { token: $("token").value, phoneNumberId: $("phoneId").value, wabaId: $("wabaId").value });
+  $("token").value = ""; await loadSettings(); addLog("حفظ الإعدادات", { ok: r.data.ok }); say("تم حفظ الإعدادات.");
+});
+$("verifybtn").onclick = (e) => run(e.currentTarget, "جارٍ التحقق من الحقول.", async () => {
+  const r = await api("POST", "/api/verify");
+  if (r.data.error) { addLog("تحقق", r.data); say("تعذر التحقق: " + r.data.error); return; }
+  addLog("تحقق", r.data);
+  say(r.data.ok ? "تم التحقق: الحقول صحيحة." : "فشل التحقق، راجع السجل. رقم الهاتف: " + (r.data.phone.ok ? "سليم" : "خطأ") + "، حساب الأعمال: " + (r.data.waba.ok ? "سليم" : "خطأ") + ".");
+});
+$("sendbtn").onclick = (e) => run(e.currentTarget, "جارٍ الإرسال.", async () => {
+  const r = await api("POST", "/api/send", { to: $("to").value, text: $("text").value });
+  addLog("إرسال نص", r.data); say(summarize(r));
+});
+let templates = [];
+$("loadtpl").onclick = (e) => run(e.currentTarget, "جارٍ تحميل القوالب.", async () => {
+  const r = await api("GET", "/api/templates");
+  addLog("القوالب", r.data);
+  if (r.data.error || !r.data.ok) { say(summarize(r)); return; }
+  templates = (r.data.response.data || []);
+  const sel = $("tplsel"); sel.innerHTML = "";
+  if (!templates.length) sel.innerHTML = '<option value="">لا توجد قوالب معتمدة</option>';
+  templates.forEach((t, i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = t.name + " (" + t.language + ")"; sel.appendChild(o); });
+  showTpl(); say("تم تحميل " + templates.length + " قالبا.");
+});
+function showTpl() {
+  const t = templates[Number($("tplsel").value)];
+  if (!t) { $("tplinfo").textContent = ""; return; }
+  const body = (t.components || []).find((c) => c.type === "BODY");
+  $("tplinfo").textContent = "نص القالب: " + (body ? body.text : "-");
+}
+$("tplsel").onchange = showTpl;
+$("sendtpl").onclick = (e) => run(e.currentTarget, "جارٍ إرسال القالب.", async () => {
+  const t = templates[Number($("tplsel").value)];
+  if (!t) { say("حمّل القوالب واختر قالبا أولا."); return; }
+  const params = $("tplparams").value.split("\n");
+  const r = await api("POST", "/api/send-template", { to: $("tplto").value, name: t.name, language: t.language, params });
+  addLog("إرسال قالب", r.data); say(summarize(r));
+});
+$("uploadbtn").onclick = (e) => run(e.currentTarget, "جارٍ رفع الملف.", async () => {
+  const f = $("file").files[0];
+  if (!f) { say("اختر ملفا أولا."); return; }
+  const r = await api("POST", "/api/media?filename=" + encodeURIComponent(f.name), null, { headers: { "Content-Type": f.type || "application/octet-stream" }, body: f });
+  addLog("رفع وسائط", r.data);
+  const id = r.data && r.data.response && r.data.response.id;
+  if (id) { $("mid").value = id; say("تم الرفع. معرّف الوسائط " + id + " عُبّئ في الحقل."); } else say(summarize(r));
+});
+$("sendmedia").onclick = (e) => run(e.currentTarget, "جارٍ الإرسال.", async () => {
+  const r = await api("POST", "/api/send-media", { to: $("mto").value, type: $("mtype").value, link: $("mlink").value, mediaId: $("mid").value, caption: $("mcap").value, filename: $("mfname").value });
+  addLog("إرسال وسائط", r.data); say(summarize(r));
+});
+$("clearlog").onclick = () => { logText = ""; $("log").textContent = "لا توجد استجابات بعد."; say("تم مسح السجل."); $("clearlog").focus(); };
+
+fetch("/api/health").then((r) => r.json()).then((h) => {
+  if (!h.protected) { showLogin("الخادم غير مضبوط بكلمة مرور، اللوحة مقفلة."); return; }
+  if (getPw()) enter(); else showLogin("");
+}).catch(() => showLogin("تعذر الاتصال بالخادم. قد يكون نائما، انتظر دقيقة وأعد المحاولة."));
+</script>
+</body>
+</html>
